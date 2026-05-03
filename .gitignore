@@ -1,0 +1,12 @@
+# macOS junk
+.DS_Store
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local server
+.python-version
+__pycache__/

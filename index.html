@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kerala Lottery — Set Explorer</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+  <header>
+    <h1>Kerala Lottery — Set Explorer</h1>
+    <p class="subtitle">
+      A static, browser-only analysis of <span id="meta-rows">…</span> winning
+      entries across <span id="meta-draws">…</span> draws
+      (<span id="meta-dates">…</span>).
+      Source: <a href="https://www.keralalotteries.net/" target="_blank" rel="noopener">keralalotteries.net</a>.
+      <strong>Note:</strong> draws are mechanical RNG — past hot numbers do not predict future wins.
+    </p>
+  </header>
+
+  <section class="controls">
+    <label>
+      Set (any 2–4 digit number; <em>3100</em> = the 3100–3199 block)
+      <input id="set-input" type="number" min="0" max="9999" value="3100" />
+    </label>
+    <label>
+      Lottery
+      <select id="lottery-select"><option value="">All</option></select>
+    </label>
+    <label>
+      Window
+      <select id="window-select">
+        <option value="30">Last 30 days</option>
+        <option value="90" selected>Last 90 days</option>
+        <option value="365">Last 365 days</option>
+        <option value="all">All time</option>
+        <option value="custom">Custom range →</option>
+      </select>
+    </label>
+    <label>
+      From
+      <input id="date-from" type="date" />
+    </label>
+    <label>
+      To
+      <input id="date-to" type="date" />
+    </label>
+    <button id="run-btn" disabled>Loading data…</button>
+  </section>
+
+  <section id="status" class="status"></section>
+
+  <section class="panel">
+    <h2>Ledger view — set <span class="setbadge" id="ledger-set">3100</span></h2>
+    <p class="hint">
+      One row per draw date. Cells list the <em>last two digits</em> of every
+      winning ticket in this set, grouped by prize amount — exactly the format
+      of the manual notebook.
+    </p>
+    <div id="ledger-wrap" class="table-wrap">…</div>
+  </section>
+
+  <section class="panel">
+    <h2>10×10 heatmap — last-2-digit frequency</h2>
+    <p class="hint">
+      How often each ending <code>00–99</code> appears across all winning
+      tickets in the selected window and lottery. Rows = tens digit (0–9),
+      columns = units digit (0–9).
+    </p>
+    <div id="heatmap" class="chart"></div>
+  </section>
+
+  <section class="panel two-col">
+    <div>
+      <h2>Hot &amp; cold endings (last-2)</h2>
+      <div id="hotcold" class="table-wrap">…</div>
+    </div>
+    <div>
+      <h2>Jackpot tickets in selected set</h2>
+      <p class="hint">
+        Top 3 prizes (1st / 2nd / 3rd) — full ticket numbers that fell into
+        this set during the window.
+      </p>
+      <div id="jackpot" class="table-wrap">…</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Built with <a href="https://duckdb.org/docs/api/wasm/overview" target="_blank" rel="noopener">DuckDB-WASM</a>
+      + <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">Plotly.js</a>.
+      No server, no tracking — query everything in your browser.
+      <a href="./data.parquet" download>Download data.parquet</a>.
+    </p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
